@@ -491,6 +491,35 @@
   margin: 0 auto;
 }
 
+/* "Keep it simple": heading, then one sentence per column. */
+.simpleNarrow {
+  max-width: 1100px;
+}
+
+.simpleCols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  text-align: center;
+}
+
+.simpleCols .desc {
+  margin: 0;
+  padding: 28px 30px;
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-warm-1);
+  border-radius: var(--pp-radius-card);
+}
+
+@media (max-width: 800px) {
+  .simpleCols {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
 /* ── CARD GRIDS ── */
 .grid2 {
   display: grid;

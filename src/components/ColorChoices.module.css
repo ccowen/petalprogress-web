@@ -1,0 +1,52 @@
+/* "Make it yours": two sample mandalas in the chosen colour, and the colour choices. */
+.pair {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4vw, 40px);
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+.mandala {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1; /* holds the space while the first animation loads */
+}
+.mandala img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 28px 0 8px;
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.choice:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+.choice:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.chosen {
+  border-color: currentColor;
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}

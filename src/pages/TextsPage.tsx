@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { launch } from "../launch";
+import { launch, showUserQuotes } from "../launch";
 import { TextsCta, UserQuotes } from "../components/ProductBlocks";
 import { ExampleText, PromptToggle } from "../components/TextThread";
 import styles from "./ProductPage.module.css";
 import { MandalaProgression } from "../components/MandalaProgression";
+import { ColorChoices } from "../components/ColorChoices";
 import sampleMandala from "../assets/reveal-hq/gratitude-v1-sample-88-tiles-hq.gif";
 
 /** A cloud-shaped note beside the example texts, under them on narrow screens. */
@@ -80,17 +81,22 @@ export function TextsPage() {
 
       {/* ── ANSWER SIMPLY ── */}
       <section className={`${styles.section} ${styles.sectionLilac}`}>
-        <div className={styles.sectionNarrow}>
+        <div className={`${styles.sectionNarrow} ${styles.simpleNarrow}`}>
           <div className={styles.eyebrow}>Keep it simple</div>
           <h2 className={styles.title}>
             A single word <em>is enough.</em>
           </h2>
-          <p className={styles.desc}>
-            Every reply moves your mandala forward, whether it&rsquo;s one word,
-            a number or a few sentences. If a prompt sparks something and you
-            want to keep going, you can, but it&rsquo;s not required for
-            progress.
-          </p>
+          <div className={styles.simpleCols}>
+            <p className={styles.desc}>
+              Every reply moves your mandala forward, even a single word.
+            </p>
+            <p className={styles.desc}>
+              A one-word reply can still hold a longer moment of reflection.
+            </p>
+            <p className={styles.desc}>
+              Say as much or as little as feels right.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -117,8 +123,24 @@ export function TextsPage() {
         <MandalaProgression />
       </section>
 
+      {/* ── MAKE IT YOURS ── */}
+      <section className={`${styles.section} ${styles.sectionSurface}`}>
+        <div className={`${styles.sectionInner} ${styles.centerHead}`}>
+          <div className={styles.eyebrow}>Make it yours</div>
+          <h2 className={styles.title}>
+            Pick your colour, <em>and your tile reveal is unique.</em>
+          </h2>
+          <p className={styles.desc} style={{ maxWidth: 560, marginInline: "auto", textAlign: "center" }}>
+            Choose the colour your mandala grows in, and change it whenever you like. Which tiles
+            appear, and in what order, is different for everyone. These two have the same colour and
+            the same artwork, and look nothing alike.
+          </p>
+          <ColorChoices />
+        </div>
+      </section>
+
       {/* ── WHAT PEOPLE SAY ── */}
-      <UserQuotes status={launch.texts} />
+      {showUserQuotes && <UserQuotes status={launch.texts} />}
 
       {/* ── PRIVACY ── */}
       <section className={`${styles.section} ${styles.sectionLilac}`}>
