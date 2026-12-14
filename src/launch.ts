@@ -19,6 +19,9 @@ export const launch = {
   app: "coming" as Availability,
 };
 
+/** Show the "What people say" quotes on the home and texts pages. */
+export const showUserQuotes = false;
+
 /**
  * Where to buy the journal. Leave a URL empty to hide that option.
  * `checkout` is the direct-from-us link (e.g. a Stripe Payment Link or

@@ -10,12 +10,6 @@ export function PrivacyPage() {
       </p>
 
       <div className={styles.body}>
-        <p>
-          This policy explains what PetalProgress guided-journal texts collect,
-          why, and who else handles it. The short version: your answers are
-          private, and we don't sell your personal information.
-        </p>
-
         <h2>What we collect</h2>
         <ul>
           <li>
@@ -107,7 +101,7 @@ export function PrivacyPage() {
 
         <h2>How long we keep it</h2>
         <p>
-          We keep your information while you're subscribed. If your
+          Information is stored when you subscribe. If your
           subscription ends, we keep your progress so you can pick up where you
           left off if you return. You can ask us to delete your account and
           replies at any time (see below); records of your consent to receive

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { journalDetails } from "../launch";
+import { journalDetails, showUserQuotes } from "../launch";
 import { appPrompts } from "../data/samplePrompts";
 import { PromptCard } from "../components/PromptCard";
 import { ButterflyRing } from "../components/Butterfly";
@@ -64,7 +64,7 @@ export function HomePage() {
       </section>
 
       {/* ── WHAT PEOPLE SAY ── */}
-      <UserQuotes tone="surface" />
+      {showUserQuotes && <UserQuotes tone="surface" />}
 
       {/* ── START ── */}
       <section className={styles.section}>
